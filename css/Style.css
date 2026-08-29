@@ -1105,14 +1105,7 @@ form div{
     border: 1px solid rgba(255, 255, 255, .25);
     border-radius: 1.2rem;
             box-shadow: 0 1rem 3rem rgba(0, 0, 0, .55);
-
- }
-
- .error-logo{
-
-    width: clamp(5rem, 12vw, 8rem);
-    height: auto;
-    margin-bottom: 1rem;
+            animation: aparecerError .9s ease-out both;
 
  }
 
@@ -1137,6 +1130,7 @@ form div{
     padding: 0 0 1rem;
     color: var(--blanco);
     text-shadow: .35rem .35rem 0 rgba(220, 38, 38, .85);
+            animation: aparecer404 1s ease-out .2s both;
 
  }
 
@@ -1162,6 +1156,7 @@ form div{
             justify-content: center;
             flex-wrap: wrap;
     gap: 1rem;
+            animation: aparecerError .8s ease-out .45s both;
 
  }
 
@@ -1191,6 +1186,44 @@ form div{
     color: var(--blanco);
 
  }
+
+
+@keyframes aparecerError{
+
+    from{
+
+        opacity: 0;
+        transform: translateY(2rem);
+
+    }
+
+    to{
+
+        opacity: 1;
+        transform: translateY(0);
+
+    }
+
+}
+
+
+@keyframes aparecer404{
+
+    from{
+
+        opacity: 0;
+        transform: scale(.85);
+
+    }
+
+    to{
+
+        opacity: 1;
+        transform: scale(1);
+
+    }
+
+}
 
 
 /* RESPONSIVE Y MEJORAS GENERALES */
