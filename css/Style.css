@@ -41,6 +41,7 @@
     --blanco_trasparente: rgba(255, 255, 255, 0.651);
     --gris_trasparente: rgba(92, 90, 90, 0.233);
     --gris: rgb(128, 128, 128);
+    --rojo_corazon: rgb(220, 38, 38);
 
 }
 
@@ -676,14 +677,6 @@ footer img{
 
 }
 
-.posit img:hover{
-
-
-
-            transform: scale(1.5);
-
-}
-
 .posit h3, .posit p{
 
     padding-bottom: 1.2rem ;
@@ -697,6 +690,28 @@ footer img{
 
     display: flex;
             justify-content: space-between;
+
+}
+
+.cerrar-posit{
+
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: .2rem;
+
+}
+
+.cerrar-posit img{
+
+    display: block;
+    transition: transform .3s ease;
+
+}
+
+.cerrar-posit:hover img{
+
+            transform: scale(1.25);
 
 }
 
@@ -864,18 +879,11 @@ span{
 
 }
 
-.grilla3x3pag2 figure img:hover{
-    
-    
-            transform: rotateY(180deg);
-
-}
-
-.grilla3x3pag2 img{
+.grilla3x3pag2 > figure > img{
 
 
 
-    transition: all 1s ease-in-out;
+    transition: opacity .3s ease;
 
 }
 
@@ -944,18 +952,27 @@ span{
 
 }
 
-.grilla3x3pag2 figcaption img{
+.corazon{
 
-    width: 1.5rem;
-    height: 1.5rem;
+    display: flex;
+            justify-content: center;
+            align-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    color: var(--rojo_corazon) !important;
+    font-size: 1.9rem;
+    line-height: 1;
+    text-decoration: none;
+    text-shadow: 0 0 .4rem rgba(255, 255, 255, .35);
+    overflow: visible;
+    transition: transform .25s ease, color .25s ease;
 
 }
 
-.grilla3x3pag2 figcaption img:hover{
+.corazon:hover{
 
-
-            filter: brightness(0%);
-            transform: scale(1.5);
+    color: rgb(255, 80, 80) !important;
+            transform: scale(1.35);
 
 }
 
@@ -1066,208 +1083,114 @@ form div{
  /* Pagina Error */
 
  .error{
-    
-    min-height: 100vh;
-    background-image: url(../img/roto.jpg);
-    background-position: right;
-    position: relative;
-    overflow: hidden;
+
+    min-height: calc(100svh - 17rem);
+    background-image: linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .88)), url(../img/fondo.jpg);
+    background-position: center;
+    background-size: cover;
+    display: flex;
+            justify-content: center;
+            align-items: center;
+    padding: 4rem 1.5rem;
+    color: var(--blanco);
 
  }
 
- .error div:nth-child(1) img{
+ .error-caja{
 
-    width: 15em;
-    background-size: contain;
-    background-repeat: no-repeat;
-    position: absolute;
-    top: -22rem;
-    left: 10rem;
-            animation: moverPlumas 12s ease-in-out infinite;
-            transform: rotate(180deg);
-    z-index: 12344;
-
- }
-
- .error div:nth-child(2) img{
-
-    width: 15em;
-    background-size: contain;
-    background-repeat: no-repeat;
-    position: absolute;
-    top: -22rem;
-    right: 10rem;
-            animation: moverPlumas 12s ease-in-out infinite;
-            transform: rotate(180deg);
-    z-index: 12344;
-
- }
-
- .error div:nth-child(3) img{
-
-    width: 15em;
-    background-size: contain;
-    background-repeat: no-repeat;
-    position: absolute;
-    top: -22rem;
-    right: 20rem;
-            animation: moverPlumas2 12s ease-in-out infinite;
-            transform: rotate(180deg);
-    z-index: 12344;
-
- }
-
- .error div:nth-child(4) img{
-
-    width: 15em;
-    background-size: contain;
-    background-repeat: no-repeat;
-    position: absolute;
-    top: -22rem;
-    left: 20rem;
-            animation: moverPlumas2 12s ease-in-out infinite;
-            transform: rotate(180deg);
-    z-index: 12344;
-
- }
-
- .error div:nth-child(5){
-
-   min-height: 60vh;
-   text-align: left;
-           align-items: center;
-   
-
- }
-
- .error div:nth-child(5) img{
-
-    width: 60rem;
-    position: absolute;
-    right: -60rem;
-            animation: mover404 5s ease-in-out 1s forwards;
-
- }
-
- .error div:nth-child(6){
-
-    min-height: 40vh;
+    width: min(100%, 760px);
     text-align: center;
-            animation: movererror2 7s ease-in-out 1s infinite alternate;
-            transform: rotate(15deg);
- 
- 
-  }
+    padding: clamp(2rem, 5vw, 4rem);
+    background-color: rgba(0, 0, 0, .68);
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 1.2rem;
+            box-shadow: 0 1rem 3rem rgba(0, 0, 0, .55);
 
-  .error div:nth-child(6) img{
+ }
 
-    width: 20rem;
-    position: absolute;
-    bottom: 5rem;
-    left: -25rem;
-            animation: movererror 7s ease-in-out forwards;
- 
- 
-  }
- 
- 
-@keyframes mover404{
+ .error-logo{
 
-    from{
+    width: clamp(5rem, 12vw, 8rem);
+    height: auto;
+    margin-bottom: 1rem;
 
+ }
 
-                transform: translateX(0);
+ .error-etiqueta{
 
-    }
+    display: inline-block;
+    padding: .4rem 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 999px;
+    font-family: "botones";
+    letter-spacing: .12rem;
+    text-transform: uppercase;
+    color: rgb(214, 214, 214);
 
-    to{
+ }
 
+ .error h1{
 
-                transform: translateX(-200vh);
+    font-size: clamp(5rem, 16vw, 12rem);
+    line-height: .9;
+    padding: 0 0 1rem;
+    color: var(--blanco);
+    text-shadow: .35rem .35rem 0 rgba(220, 38, 38, .85);
 
-    }
+ }
 
-}
+ .error h2{
 
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    padding-bottom: 1rem;
 
+ }
 
+ .error-caja > p:last-of-type{
 
-@keyframes movererror{
+    width: min(100%, 560px);
+    margin: 0 auto 2rem;
+    font-size: 1.2rem;
+    line-height: 1.6;
 
-    from{
+ }
 
+ .error-botones{
 
-                transform: translateX(0);
+    display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+    gap: 1rem;
 
-    }
+ }
 
-    to{
+ .error-botones a{
 
+    display: inline-block;
+    padding: .9rem 1.4rem;
+    color: var(--negro);
+    background-color: var(--blanco);
+    border-radius: .6rem;
+    text-decoration: none;
+    transition: transform .25s ease, background-color .25s ease, color .25s ease;
 
-                transform: translateX(100vh);
+ }
 
-    }
+ .error-botones a:nth-child(2){
 
-}
+    color: var(--blanco);
+    background-color: var(--rojo_corazon);
 
+ }
 
-@keyframes movererror2{
+ .error-botones a:hover{
 
-    from{
+            transform: translateY(-.25rem);
+    background-color: var(--gris);
+    color: var(--blanco);
 
-
-                transform: rotate(15deg);
-
-    }
-
-    to{
-
-
-                transform: rotate(-15deg);
-
-    }
-
-}
- 
-
- 
-
-@keyframes moverPlumas{
-
-    from{
-
-
-                transform: translateY(0) rotate(-360);
-
-    }
-
-    to{
-
-
-                transform: translateY(140vh) rotate(-60deg);
-
-    }
-
-}
-
-
-@keyframes moverPlumas2{
-
-    from{
-
-
-                transform: translateY(0) rotate(-360);
-
-    }
-
-    to{
-
-
-                transform: translateY(142vh) rotate(90deg);
-
-    }
-
-}
+ }
 
 
 /* RESPONSIVE Y MEJORAS GENERALES */
@@ -1482,114 +1405,6 @@ footer > div{
 
     right: 1rem;
     bottom: 4.5rem;
-
-}
-
-
-@keyframes entrada404Escritorio{
-
-    from{
-
-        opacity: 0;
-        transform: translateX(110vw);
-
-    }
-
-    to{
-
-        opacity: 1;
-        transform: translateX(0);
-
-    }
-
-}
-
-
-@keyframes entradaErrorEscritorio{
-
-    from{
-
-        opacity: 0;
-        transform: translateX(-110vw) rotate(15deg);
-
-    }
-
-    to{
-
-        opacity: 1;
-        transform: translateX(0) rotate(0);
-
-    }
-
-}
-
-
-@media (min-width: 1101px){
-
-    .error{
-
-        min-height: calc(100svh - 17rem);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 1rem;
-        padding: 2rem;
-        background-position: center;
-        background-size: cover;
-
-    }
-
-    .error div:nth-child(-n+4){
-
-        display: block;
-
-    }
-
-    .error div:nth-child(5),
-    .error div:nth-child(6){
-
-        min-height: 0;
-        width: 100%;
-        text-align: center;
-        transform: none;
-
-    }
-
-    .error div:nth-child(5){
-
-        animation: none;
-
-    }
-
-    .error div:nth-child(6){
-
-        animation: movererror2 7s ease-in-out 4s infinite alternate;
-
-    }
-
-    .error div:nth-child(5) img,
-    .error div:nth-child(6) img{
-
-        position: static;
-        display: block;
-        margin: 0 auto;
-
-    }
-
-    .error div:nth-child(5) img{
-
-        width: min(58vw, 43rem);
-        animation: entrada404Escritorio 2.5s ease-out .3s both;
-
-    }
-
-    .error div:nth-child(6) img{
-
-        width: min(22vw, 16rem);
-        animation: entradaErrorEscritorio 2.5s ease-out 1s both;
-
-    }
 
 }
 
@@ -1819,54 +1634,19 @@ footer > div{
     .error{
 
         min-height: 78svh;
-        display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-        gap: clamp(1rem, 3vw, 2rem);
         padding: 3rem 2rem;
-        background-position: center;
-        background-size: cover;
 
     }
 
-    .error div:nth-child(-n+4){
+    .error-caja{
 
-        display: none;
-
-    }
-
-    .error div:nth-child(5),
-    .error div:nth-child(6){
-
-        min-height: 0;
-        width: 100%;
-        text-align: center;
-                animation: none;
-                transform: none;
+        width: min(100%, 680px);
 
     }
 
-    .error div:nth-child(5) img,
-    .error div:nth-child(6) img{
+    .error h1{
 
-        position: static;
-        display: block;
-        margin: 0 auto;
-                animation: none;
-                transform: none;
-
-    }
-
-    .error div:nth-child(5) img{
-
-        width: min(78vw, 46rem);
-
-    }
-
-    .error div:nth-child(6) img{
-
-        width: min(42vw, 20rem);
+        font-size: clamp(5rem, 20vw, 10rem);
 
     }
 
@@ -2299,46 +2079,32 @@ footer > div{
     .error{
 
         min-height: 72svh;
-        display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-        gap: 1rem;
         padding: 2rem 1rem;
         background-position: center;
 
     }
 
-    .error div:nth-child(-n+4){
+    .error-caja{
 
-        display: none;
-
-    }
-
-    .error div:nth-child(5),
-    .error div:nth-child(6){
-
-        min-height: 0;
-        width: 100%;
-                animation: none;
-                transform: none;
+        padding: 2rem 1rem;
 
     }
 
-    .error div:nth-child(5) img,
-    .error div:nth-child(6) img{
+    .error-etiqueta{
 
-        position: static;
-        display: block;
-        width: min(100%, 34rem);
-        margin: 0 auto;
-                animation: none;
+        font-size: .8rem;
 
     }
 
-    .error div:nth-child(6) img{
+    .error h1{
 
-        width: min(70%, 20rem);
+        font-size: clamp(4.5rem, 28vw, 7rem);
+
+    }
+
+    .error-caja > p:last-of-type{
+
+        font-size: 1rem;
 
     }
 
